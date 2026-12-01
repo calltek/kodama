@@ -1,6 +1,8 @@
-import * as lucide from '@lucide/vue'
+import { shallowRef } from 'vue'
 import type { Component } from 'vue'
 import { legacyIconMap } from './icon-map'
+
+type LucideModule = Record<string, Component>
 
 /** Clases de Font Awesome que acompañan al nombre y que Lucide no necesita. */
 const FA_MODIFIERS = new Set([
@@ -25,6 +27,26 @@ const FA_MODIFIERS = new Set([
 
 const warned = new Set<string>()
 
+/**
+ * Lucide se carga en un chunk aparte (≈700 KB sin comprimir): así no engorda el paquete
+ * principal de la app (el precache de la PWA falla con ficheros de más de 2 MiB). La carga
+ * empieza al importar kodama y los iconos aparecen en cuanto llega el chunk.
+ */
+const lucide = shallowRef<LucideModule | null>(null)
+let loading: Promise<void> | null = null
+
+export const loadIcons = (): Promise<void> => {
+    if (!loading) {
+        loading = import('@lucide/vue').then((module) => {
+            lucide.value = module as unknown as LucideModule
+        })
+    }
+
+    return loading
+}
+
+loadIcons()
+
 const toPascalCase = (name: string): string =>
     name
         .split('-')
@@ -47,28 +69,25 @@ export const normalizeIconName = (value: string): string => {
     return name.startsWith('fa-') ? name.slice(3) : name
 }
 
-const findComponent = (name: string): Component | null => {
-    const component = (lucide as unknown as Record<string, Component>)[toPascalCase(name)]
-    return component || null
-}
-
 /**
  * Resuelve un nombre de icono a su componente de Lucide.
  * Orden: tabla de compatibilidad con Font Awesome → nombre de Lucide.
- * Devuelve `null` (y avisa una sola vez por nombre) si no existe.
+ * Devuelve `null` mientras Lucide se está cargando y, una vez cargado, si el nombre no
+ * existe (avisa una sola vez por nombre). Es reactivo: los iconos aparecen al terminar la carga.
  */
 export const resolveIcon = (value: string): Component | null => {
     const name = normalizeIconName(value)
+    const icons = lucide.value
 
-    if (!name) return null
+    if (!name || !icons) return null
 
     const legacy = legacyIconMap[name]
-    const component = (legacy && findComponent(legacy)) || findComponent(name)
+    const component = (legacy && icons[toPascalCase(legacy)]) || icons[toPascalCase(name)]
 
     if (!component && !warned.has(name)) {
         warned.add(name)
         console.warn(`[kodama] Icono "${value}" no encontrado en Lucide (https://lucide.dev/icons).`)
     }
 
-    return component
+    return component || null
 }
