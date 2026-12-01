@@ -1,6 +1,6 @@
 <template>
     <span class="badge badge-success">
-        <i class="fad me-2" :class="[status ? 'fa-check' : 'fa-times']"></i>
+        <k-icon class="me-2" :icon="status ? 'check' : 'x'" />
         {{ status ? 'Activo' : 'Inactivo' }}
     </span>
 </template>

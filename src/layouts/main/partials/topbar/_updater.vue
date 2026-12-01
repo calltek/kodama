@@ -7,7 +7,7 @@
         <k-button
             neon
             color="success"
-            icon="cloud-arrow-down"
+            icon="cloud-download"
             @click="update"
         />
     </k-tooltip>

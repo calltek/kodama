@@ -7,7 +7,7 @@
         <slot />
 
         <div class="inline-block">
-            <k-button size="sm" icon="sort-up" link color="primary" />
+            <k-button size="sm" icon="arrow-up-narrow-wide" link color="primary" />
         </div>
     </span>
 
@@ -19,14 +19,14 @@
         <slot />
 
         <div class="inline-block">
-            <k-button size="sm" icon="sort-down" link color="primary" />
+            <k-button size="sm" icon="arrow-down-wide-narrow" link color="primary" />
         </div>
     </span>
 
     <span v-else class="cursor-pointer" @click="order('desc')">
         <slot />
         <div class="inline-block">
-            <k-button size="sm" icon="sort" link color="gray" />
+            <k-button size="sm" icon="arrow-up-down" link color="gray" />
         </div>
     </span>
 </template>

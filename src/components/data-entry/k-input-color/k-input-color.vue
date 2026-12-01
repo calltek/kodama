@@ -23,7 +23,7 @@
                     </span>
                     <template v-if="firstError">
                         <k-tooltip :content="firstError">
-                            <k-icon icon="triangle-exclamation" class="ml-2" />
+                            <k-icon icon="triangle-alert" class="ml-2" />
                         </k-tooltip>
                     </template>
                 </label>
@@ -50,7 +50,7 @@
 
                     <template v-if="firstError">
                         <k-tooltip hover :content="firstError">
-                            <k-icon icon="triangle-exclamation" class="ml-2" />
+                            <k-icon icon="triangle-alert" class="ml-2" />
                         </k-tooltip>
                     </template>
                 </label>

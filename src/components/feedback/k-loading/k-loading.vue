@@ -17,7 +17,7 @@
                 ]"
             >
                 <k-icon
-                    icon="spinner-third"
+                    icon="loader-circle"
                     spin
                     class="text-primary"
                     :size="40"

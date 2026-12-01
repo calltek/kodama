@@ -12,7 +12,7 @@
         <div class="inline-block">
             <k-button
                 size="sm"
-                icon="filter"
+                icon="funnel"
                 link
                 :color="defaultValue ? 'primary' : 'gray'"
             />
@@ -33,7 +33,7 @@
 
                 <div class="ml-4 flex align-items-center">
                     <k-button
-                        icon="xmark"
+                        icon="x"
                         color="danger"
                         size="sm"
                         title="Resetear"
@@ -66,7 +66,7 @@
 
         <div class="ml-4 flex align-items-center">
             <k-button
-                icon="xmark"
+                icon="x"
                 color="danger"
                 size="sm"
                 title="Resetear"

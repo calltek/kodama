@@ -71,7 +71,7 @@ const Props = {
         type: [Array, String] as PropType<string[] | string>,
         default: '',
         description:
-            'Renderiza un icono de <a href="https://fontawesome.com/search?q=" target="_blank" title="Ir a FontAwesome"><b>Fontawesome</b></a>.<br /> Ejemplo: <small>["fas","home"]</small> o <small>home</small>'
+            'Renderiza un icono de <a href="https://lucide.dev/icons" target="_blank" title="Ir a Lucide"><b>Lucide</b></a>.<br /> Ejemplo: <small>trash-2</small>'
     },
     iconType: {
         type: String,

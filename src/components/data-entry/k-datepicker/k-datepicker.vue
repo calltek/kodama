@@ -7,7 +7,7 @@
             <span v-if="required" class="font-bold text-danger ml-1">*</span>
             <template v-if="firstError">
                 <k-tooltip :content="firstError">
-                    <k-icon icon="triangle-exclamation" class="ml-2" />
+                    <k-icon icon="triangle-alert" class="ml-2" />
                 </k-tooltip>
             </template>
         </label>
@@ -25,7 +25,7 @@
 
             <template #clear-icon="{ clear }">
                 <k-icon
-                    icon="times"
+                    icon="x"
                     color="danger"
                     :size="2"
                     class="mt-1"

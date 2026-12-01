@@ -18,7 +18,7 @@
                 class="ml-4 -mx-1.5 -my-1.5 rounded-lg p-1.5 inline-flex h-8 w-8 hover:bg-gray-200 hover:bg-opacity-20 justify-center items-center"
                 @click="close"
             >
-                <k-icon icon="times" type="fas"></k-icon>
+                <k-icon icon="x" type="fas"></k-icon>
             </button>
         </div>
     </div>

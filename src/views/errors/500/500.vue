@@ -26,7 +26,7 @@
 
                 <div class="text-center">
                     <router-link :to="homepage" class="btn btn-primary btn-lg">
-                        <k-button icon="home">Inicio</k-button>
+                        <k-button icon="house">Inicio</k-button>
                     </router-link>
                 </div>
             </div>

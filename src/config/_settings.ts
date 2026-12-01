@@ -102,7 +102,8 @@ interface Config {
     // Vendor
     ///////////////
     vendor: {
-        fontAwesomeKit: string
+        /** @deprecated Obsoleto desde la 0.48: los iconos son de Lucide y no se carga ningún kit. Se ignora. */
+        fontAwesomeKit?: string
         sentryDSN: string
     }
 

@@ -1,7 +1,7 @@
 <template>
     <k-tooltip>
         <k-icon
-            icon="filter"
+            icon="funnel"
             :class="{ 'text-primary': defaultValue }"
             class="ml-2"
         />
@@ -18,7 +18,7 @@
                         class="text-danger cursor-pointer me-2 d-inline-flex"
                         @click="reset"
                     >
-                        <k-icon icon="square-xmark" :size="1" />
+                        <k-icon icon="square-x" :size="1" />
                     </a>
 
                     <a

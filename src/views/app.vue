@@ -87,15 +87,12 @@
                 link.href = logo.value.favicon
             }
 
-            const addFontAwesomeKit = () => {
-                const kit = fontAwesomeKit
-
-                if (kit) {
-                    const script = document.createElement('script')
-                    script.src = kit.value
-                    script.crossOrigin = 'anonymous'
-
-                    document.head.prepend(script)
+            // Obsoleto: los iconos son Lucide y ya no se carga ningún kit de Font Awesome
+            const warnFontAwesomeKit = () => {
+                if (fontAwesomeKit.value) {
+                    console.warn(
+                        '[kodama] "vendor.fontAwesomeKit" está obsoleto y se ignora: los iconos son de Lucide. Elimina la clave de la configuración.'
+                    )
                 }
             }
 
@@ -127,7 +124,7 @@
                 config.init()
 
                 replaceFavicon()
-                addFontAwesomeKit()
+                warnFontAwesomeKit()
                 addGoogleFonts()
 
                 tippy('[tooltip]')

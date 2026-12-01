@@ -1,6 +1,6 @@
 <template>
     <k-badge size="xs">
-        <k-icon icon="qrcode" class="mr-2" />
+        <k-icon icon="qr-code" class="mr-2" />
         {{ value }}
     </k-badge>
 </template>

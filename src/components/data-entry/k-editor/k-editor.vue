@@ -10,7 +10,7 @@
             <span v-if="required" class="font-bold text-danger ml-1">*</span>
             <template v-if="firstError">
                 <k-tooltip :content="firstError">
-                    <k-icon icon="triangle-exclamation" class="ml-2" />
+                    <k-icon icon="triangle-alert" class="ml-2" />
                 </k-tooltip>
             </template>
         </label>
@@ -151,7 +151,7 @@
                     v-tooltip="{ content: 'Lista (ord)', placement: 'bottom' }"
                     color="primary"
                     size="sm"
-                    icon="list-ul"
+                    icon="list"
                     :class="{ active: editor.isActive('bulletList') }"
                     @click="editor.chain().focus().toggleBulletList().run()"
                 />
@@ -161,7 +161,7 @@
                     v-tooltip="{ content: 'Lista (num)', placement: 'bottom' }"
                     color="primary"
                     size="sm"
-                    icon="list-ol"
+                    icon="list-ordered"
                     :class="{ active: editor.isActive('orderedList') }"
                     @click="editor.chain().focus().toggleOrderedList().run()"
                 />
@@ -171,7 +171,7 @@
                     v-tooltip="{ content: 'Cita', placement: 'bottom' }"
                     color="primary"
                     size="sm"
-                    icon="quote-right"
+                    icon="quote"
                     :class="{ active: editor.isActive('blockquote') }"
                     @click="editor.chain().focus().toggleBlockquote().run()"
                 />
@@ -190,7 +190,7 @@
                     v-tooltip="{ content: 'Divisor', placement: 'bottom' }"
                     color="primary"
                     size="sm"
-                    icon="arrows-alt-h"
+                    icon="move-horizontal"
                     @click="editor.chain().focus().setHorizontalRule().run()"
                 />
 
@@ -214,7 +214,7 @@
                     }"
                     color="primary"
                     size="sm"
-                    icon="align-left"
+                    icon="text-align-start"
                     :class="{ active: editor.isActive({ textAlign: 'left' }) }"
                     @click="editor.chain().focus().setTextAlign('left').run()"
                 />
@@ -226,7 +226,7 @@
                     }"
                     color="primary"
                     size="sm"
-                    icon="align-center"
+                    icon="text-align-center"
                     :class="{
                         active: editor.isActive({ textAlign: 'center' })
                     }"
@@ -240,7 +240,7 @@
                     }"
                     color="primary"
                     size="sm"
-                    icon="align-right"
+                    icon="text-align-end"
                     :class="{ active: editor.isActive({ textAlign: 'right' }) }"
                     @click="editor.chain().focus().setTextAlign('right').run()"
                 />
@@ -249,7 +249,7 @@
                     v-tooltip="{ content: 'Justificar', placement: 'bottom' }"
                     color="primary"
                     size="sm"
-                    icon="align-justify"
+                    icon="text-align-justify"
                     :class="{
                         active: editor.isActive({ textAlign: 'justify' })
                     }"
@@ -274,7 +274,7 @@
                     v-tooltip="{ content: 'Rehacer', placement: 'bottom' }"
                     color="primary"
                     size="sm"
-                    icon="redo"
+                    icon="rotate-cw"
                     @click="editor.commands.redo"
                 />
 

@@ -102,12 +102,11 @@ export const asideCollapsed = computed(() => {
 // VENDOR
 //////////////////////////////////////
 
-export const fontAwesomeKit = computed(
-    (): Config['vendor']['fontAwesomeKit'] => {
-        const config = useConfig()
-        return config.get('vendor.fontAwesomeKit')
-    }
-)
+/** @deprecated Obsoleto desde la 0.48: los iconos son de Lucide y no se carga ningún kit. */
+export const fontAwesomeKit = computed((): string => {
+    const config = useConfig()
+    return config.get('vendor.fontAwesomeKit') || ''
+})
 
 export const sentryDSN = computed((): Config['vendor']['sentryDSN'] => {
     const config = useConfig()

@@ -11,7 +11,7 @@
                     class="flex z-40 absolute top-0 left-0 w-full h-full items-center justify-center bg-white bg-opacity-80 dark:bg-gray-900 dark:bg-opacity-80 cursor-progress"
                 >
                     <k-icon
-                        icon="spinner-third"
+                        icon="loader-circle"
                         spin
                         class="text-primary"
                         :size="40"

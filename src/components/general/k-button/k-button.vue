@@ -4,7 +4,7 @@
             <k-icon
                 class="p-0"
                 :class="{ 'mr-3': hasSlot('default') }"
-                icon="spinner-third"
+                icon="loader-circle"
                 spin
             />
 

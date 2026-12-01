@@ -10,7 +10,7 @@
         <div class="inline-block">
             <k-button
                 size="sm"
-                icon="filter"
+                icon="funnel"
                 link
                 :color="active && active.length > 0 ? 'primary' : 'gray'"
             />

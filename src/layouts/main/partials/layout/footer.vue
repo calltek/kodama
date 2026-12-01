@@ -21,14 +21,14 @@
                         href="https://calltek.es/soporte"
                         target="_blank"
                     >
-                        <k-icon icon="life-ring" class="mr-1" />
+                        <k-icon icon="life-buoy" class="mr-1" />
                         Soporte
                     </a>
                 </li>
 
                 <li class="whitespace-nowrap">
                     <a href="https://calltek.es/blog" target="_blank">
-                        <k-icon icon="blog" class="mr-1" /> Noticias
+                        <k-icon icon="rss" class="mr-1" /> Noticias
                     </a>
                 </li>
 
