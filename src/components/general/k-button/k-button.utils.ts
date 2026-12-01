@@ -198,7 +198,7 @@ export const parseIconClasses = (props: KButtonProps, slots: any) => {
     const iconClasses: string[] = []
 
     if (typeof props.icon === 'string') {
-        iconClasses.push('fad', `fa-${props.icon}`)
+        // El icono lo pinta `k-icon` (Lucide): no hacen falta clases
     } else if (Array.isArray(props.icon)) {
         if (hasSlot('default')) {
             iconClasses.push('mr-2')

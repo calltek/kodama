@@ -18,7 +18,7 @@
                 >
                 <template v-if="errors.length > 0">
                     <k-tooltip :content="errors[0]">
-                        <k-icon icon="triangle-exclamation" class="ml-2" />
+                        <k-icon icon="triangle-alert" class="ml-2" />
                     </k-tooltip>
                 </template>
             </label>
@@ -45,7 +45,7 @@
                     <k-button
                         v-if="!isLoading"
                         size="xs"
-                        icon="times"
+                        icon="x"
                         color="gray"
                         class="absolute top-0 right-0 m-2 z-20"
                         @click="onFileReset(true, true)"
@@ -59,7 +59,7 @@
                         class="absolute top-0 left-0 h-full w-full bg-opacity-60 bg-gray-900 z-20 flex items-center justify-center text-white"
                     >
                         <k-icon
-                            icon="spinner-third"
+                            icon="loader-circle"
                             type="fas"
                             :size="30"
                             spin
@@ -114,7 +114,7 @@
                         </template>
 
                         <k-icon
-                            icon="triangle-exclamation"
+                            icon="triangle-alert"
                             type="far"
                             :size="30"
                             class="text-danger mb-3"

@@ -50,12 +50,12 @@ export const exampleColumns: KTableColumn[] = [
                 {
                     title: 'Envío a domicilio',
                     value: 0,
-                    icon: 'far fa-truck-fast'
+                    icon: 'truck'
                 },
                 {
                     title: 'Envío a centro',
                     value: 1,
-                    icon: 'far fa-building-flag'
+                    icon: 'building'
                 }
             ]
         }

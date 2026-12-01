@@ -15,7 +15,7 @@
                         >
                             <router-link :to="homepage">
                                 <k-title :size="5" class="k-layout-bread">
-                                    <k-icon icon="home" />
+                                    <k-icon icon="house" />
                                 </k-title>
                             </router-link>
 

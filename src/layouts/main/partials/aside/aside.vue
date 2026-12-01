@@ -9,7 +9,7 @@
                 class="flex items-center cursor-pointer"
                 @click="handlerColapsed(true)"
             >
-                <k-icon icon="xmark" type="far" class="text-lg mx-2" />
+                <k-icon icon="x" type="far" class="text-lg mx-2" />
                 <k-title :size="5">MENU</k-title>
             </div>
 

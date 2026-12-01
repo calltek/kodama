@@ -44,7 +44,7 @@
 
                 <k-button
                     v-if="cardMode"
-                    icon="filter"
+                    icon="funnel"
                     :color="query.filter ? 'primary' : 'gray'"
                     title="Filtrar"
                     :loading="loading"
@@ -54,7 +54,7 @@
 
                 <k-button
                     v-else
-                    icon="filter-slash"
+                    icon="funnel-x"
                     color="gray"
                     title="Limpiar filtros"
                     :loading="loading"
@@ -64,7 +64,7 @@
 
                 <k-button
                     v-if="params.strict"
-                    icon="object-intersect"
+                    icon="combine"
                     color="gray"
                     title="Filtro estricto"
                     :loading="loading"
@@ -73,7 +73,7 @@
                 />
                 <k-button
                     v-else
-                    icon="object-union"
+                    icon="combine"
                     color="gray"
                     title="Filtro flexible"
                     :loading="loading"
@@ -82,7 +82,7 @@
                 />
 
                 <k-button
-                    icon="rotate"
+                    icon="refresh-cw"
                     color="primary"
                     light
                     title="Refrescar"
@@ -121,7 +121,7 @@
                     class="flex z-40 absolute top-0 left-0 w-full h-full items-center justify-center bg-white bg-opacity-80 dark:bg-gray-900 dark:bg-opacity-80 cursor-progress"
                 >
                     <k-icon
-                        icon="spinner-third"
+                        icon="loader-circle"
                         spin
                         class="text-primary"
                         :size="40"
@@ -327,14 +327,13 @@
                                 class="btn btn-icon btn-gray-300 cursor-pointer"
                                 @click="toggleRow(itemKey)"
                             >
-                                <i
-                                    :class="[
+                                <k-icon
+                                    :icon="
                                         isRowOpen[itemKey]
-                                            ? 'fa-chevron-up'
-                                            : 'fa-chevron-down',
-                                        'fas'
-                                    ]"
-                                ></i>
+                                            ? 'chevron-up'
+                                            : 'chevron-down'
+                                    "
+                                />
                             </a>
                         </div>
                     </div>
@@ -363,7 +362,7 @@
                 v-if="enable404 && !loading && data.length <= 0"
                 class="k-table-404"
             >
-                <k-icon icon="binary-slash" type="fad" class="mb-6 text-6xl" />
+                <k-icon icon="file-code" type="fad" class="mb-6 text-6xl" />
 
                 <k-title tag="h3" :size="4" bold center class="text-gray-600">
                     Sin resultados
@@ -393,7 +392,7 @@
             <template #footer>
                 <div class="ml-auto"></div>
                 <k-button
-                    icon="filter-slash"
+                    icon="funnel-x"
                     color="danger"
                     class="mr-2"
                     @click="resetAndClose"
@@ -401,7 +400,7 @@
                     Resetear
                 </k-button>
                 <k-button
-                    icon="filter"
+                    icon="funnel"
                     color="primary"
                     @click="modalOpened = false"
                 >

@@ -1,0 +1,22 @@
+// Iconos (Lucide). Heredan el tamaño y el color del texto que los rodea.
+.k-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    line-height: 1;
+}
+
+.k-icon-spin {
+    animation: k-icon-spin 1s linear infinite;
+}
+
+@keyframes k-icon-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}

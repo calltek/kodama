@@ -8,7 +8,7 @@
                         class="flex items-center cursor-pointer"
                         @click="collapsed = false"
                     >
-                        <k-icon icon="bars" type="far" class="text-lg mx-2" />
+                        <k-icon icon="menu" type="far" class="text-lg mx-2" />
                         <k-title :size="5">MENU</k-title>
                     </div>
                     <k-button
@@ -136,7 +136,7 @@
                                     @click="$router.push(defaultRoutes.profile)"
                                 >
                                     <k-icon
-                                        icon="address-card"
+                                        icon="contact"
                                         type="fal"
                                         class="mr-2"
                                     />
@@ -151,7 +151,7 @@
                                     "
                                 >
                                     <k-icon
-                                        icon="gear"
+                                        icon="settings"
                                         type="fal"
                                         class="mr-2"
                                     />
@@ -165,7 +165,7 @@
                                     @click="logout()"
                                 >
                                     <k-icon
-                                        icon="right-from-bracket"
+                                        icon="log-out"
                                         class="mr-2"
                                     />
                                     Cerrar sesión

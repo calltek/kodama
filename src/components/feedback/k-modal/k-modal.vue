@@ -26,7 +26,7 @@
                         class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg w-8 h-8 text-sm flex items-center justify-center dark:hover:bg-gray-600 dark:hover:text-white ml-auto"
                         @click="hide"
                     >
-                        <k-icon icon="times" />
+                        <k-icon icon="x" />
                         <span class="sr-only">Close menu</span>
                     </button>
                 </div>

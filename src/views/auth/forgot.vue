@@ -28,7 +28,7 @@
                 <div class="text-center">
                     <k-button
                         :loading="loading"
-                        icon="right-from-bracket"
+                        icon="log-out"
                         class="w-full mb-4"
                         :disabled="!isValidForm"
                         type="submit"
