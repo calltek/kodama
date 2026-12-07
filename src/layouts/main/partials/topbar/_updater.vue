@@ -14,58 +14,97 @@
 </template>
 
 <script type="module" lang="ts">
-    import { defineComponent, onMounted, ref } from 'vue'
-    import { registerSW } from 'virtual:pwa-register'
+    import { defineComponent, onMounted, onUnmounted, ref } from 'vue'
+    import { useRouter } from 'vue-router'
 
+    // No se usa `virtual:pwa-register`: recarga cada pestaña en cuanto la versión
+    // nueva toma el control, aunque haya sido otra pestaña la que ha actualizado.
     export default defineComponent({
         name: 'KUpdater',
         setup() {
-            let updateAvailable = ref(false)
-            let updateSW: any = null
+            const router = useRouter()
+            const updateAvailable = ref(false)
+            // Esta pestaña sigue en la versión anterior y la nueva ya tiene el control
+            let outdated = false
+            let controlled = false
+            let polling: ReturnType<typeof setInterval> | undefined
+            let removeErrorHandler: (() => void) | undefined
 
             const update = async () => {
-                if (updateSW) await updateSW(true)
-                window.location.reload()
+                const registration =
+                    await navigator.serviceWorker.getRegistration()
+                const waiting = registration?.waiting
+                if (!waiting) return window.location.reload()
+
+                waiting.addEventListener('statechange', () => {
+                    if (waiting.state === 'activated') window.location.reload()
+                })
+                waiting.postMessage({ type: 'SKIP_WAITING' })
+            }
+
+            const onControllerChange = () => {
+                // La primera instalación también lo dispara si usa `clientsClaim`
+                if (controlled) {
+                    outdated = true
+                    updateAvailable.value = true
+                }
+                controlled = true
+            }
+
+            const watchInstall = (worker: ServiceWorker | null) => {
+                worker?.addEventListener('statechange', () => {
+                    if (
+                        worker.state === 'installed' &&
+                        navigator.serviceWorker.controller
+                    ) {
+                        updateAvailable.value = true
+                    }
+                })
             }
 
             onMounted(async () => {
                 if (!('serviceWorker' in navigator)) return
 
-                // Check if there's already a SW waiting right now (e.g. page opened after deploy)
-                const reg = await navigator.serviceWorker.getRegistration()
-                if (reg?.waiting) {
-                    updateAvailable.value = true
-                    return
-                }
+                controlled = !!navigator.serviceWorker.controller
+                navigator.serviceWorker.addEventListener(
+                    'controllerchange',
+                    onControllerChange
+                )
 
-                updateSW = registerSW({
-                    onNeedRefresh() {
-                        updateAvailable.value = true
-                    },
-                    onRegistered(r: any) {
-                        if (!r) return
-
-                        // Also check waiting after registration in case it raced
-                        if (r.waiting) {
-                            updateAvailable.value = true
-                        }
-
-                        // Listen for new SW installing while page is open
-                        r.addEventListener('updatefound', () => {
-                            const newSW = r.installing
-                            if (!newSW) return
-                            newSW.addEventListener('statechange', () => {
-                                if (newSW.state === 'installed' && navigator.serviceWorker.controller) {
-                                    updateAvailable.value = true
-                                }
-                            })
-                        })
-
-                        setInterval(() => {
-                            r.update()
-                        }, 60000)
-                    }
+                // En una pestaña anterior, las pantallas aún no cargadas ya no existen
+                removeErrorHandler = router.onError((_error, to) => {
+                    if (!outdated) return
+                    window.history.pushState(
+                        null,
+                        '',
+                        router.resolve(to.fullPath).href
+                    )
+                    window.location.reload()
                 })
+
+                const registration = await navigator.serviceWorker
+                    .register('/sw.js', { scope: '/' })
+                    .catch(() => null)
+                if (!registration) return
+
+                if (registration.waiting) updateAvailable.value = true
+                watchInstall(registration.installing)
+                registration.addEventListener('updatefound', () =>
+                    watchInstall(registration.installing)
+                )
+
+                polling = setInterval(() => {
+                    registration.update().catch(() => {})
+                }, 60000)
+            })
+
+            onUnmounted(() => {
+                if (polling) clearInterval(polling)
+                removeErrorHandler?.()
+                navigator.serviceWorker?.removeEventListener(
+                    'controllerchange',
+                    onControllerChange
+                )
             })
 
             return { update, updateAvailable }
